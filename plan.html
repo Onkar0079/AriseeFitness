@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Plan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="bg" style="background-image:url('plan.jpg')"></div>
+<div class="overlay"></div>
+
+<h1 class="plan-title">Your Workout & Diet Plan</h1>
+
+<h2 id="typeTitle" class="type-title"></h2>
+
+<div class="plan-container">
+
+<div class="plan">
+<h3>Diet</h3>
+<p id="diet"></p>
+</div>
+
+<div class="divider"></div>
+
+<div class="plan">
+<h3>Workout</h3>
+<p id="workout"></p>
+</div>
+
+</div>
+
+<p class="quote" id="quote"></p>
+
+<a href="tracker.html">
+<button>Daily Sheet</button>
+</a>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const type = params.get("type");
+
+let diet="", workout="", quote="", title="";
+
+if(type==="ecto"){
+title="Ectomorph Plan";
+
+diet=`Oats<br>
+Rice + Paneer<br>
+Banana Shake<br>
+Peanut Butter Toast`;
+
+workout=`Push Ups 4x12<br>
+Pull Ups 4x6<br>
+Squats 4x15<br>
+Plank`;
+
+quote="Consistency beats metabolism.";
+}
+
+else if(type==="meso"){
+title="Mesomorph Plan";
+
+diet=`Eggs / Paneer<br>
+Rice + Vegetables<br>
+Fruits<br>
+Protein Shake`;
+
+workout=`Push Ups 4x15<br>
+Pull Ups 4x10<br>
+Squats 4x20<br>
+Running`;
+
+quote="Genetics give the advantage, discipline wins the war.";
+}
+
+else{
+title="Endomorph Plan";
+
+diet=`Oats<br>
+Vegetables<br>
+Salad<br>
+Low Sugar Fruits`;
+
+workout=`Push Ups 3x10<br>
+Squats 3x15<br>
+Jump Rope<br>
+Walking`;
+
+quote="Your strength is hidden under the fat. Reveal it.";
+}
+
+document.getElementById("diet").innerHTML=diet;
+document.getElementById("workout").innerHTML=workout;
+document.getElementById("quote").innerHTML=quote;
+document.getElementById("typeTitle").innerHTML=title;
+
+</script>
+
+</body>
+</html>
